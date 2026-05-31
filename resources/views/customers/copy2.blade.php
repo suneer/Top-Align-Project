@@ -28,7 +28,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-              <form method="post" action="{{ route('customers.copy2.post') }}">
+              <form id="autoCopyForm" method="post" action="{{ route('customers.copy2.post') }}">
                 @csrf
                 <button class="btn btn-danger">Yes, copy</button>
               </form>
@@ -38,4 +38,20 @@
       </div>
     </div>
   </div>
+@endsection
+
+@section('scripts')
+  <script>
+    // Auto-submit the copy form shortly after the page loads so clicking the link
+    // will navigate to this page and immediately run the copy action.
+    document.addEventListener('DOMContentLoaded', function () {
+      // Small delay so the page can render and any flash messages are visible
+      setTimeout(function () {
+        var f = document.getElementById('autoCopyForm');
+        if (f) {
+          f.submit();
+        }
+      }, 700);
+    });
+  </script>
 @endsection
