@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        if (!Schema::hasTable('customers2')) {
+            Schema::create('customers2', function (Blueprint $table) {
+                $table->integer('customer_id')->unsigned()->primary();
+                $table->string('company',100)->nullable();
+                $table->string('name',100);
+                $table->string('phone',20)->nullable();
+                $table->text('address')->nullable();
+                $table->string('city',100)->nullable();
+                $table->string('region',100)->nullable();
+                $table->string('postbox',20)->nullable();
+                $table->string('email',100)->nullable();
+                $table->string('contact_person',500)->nullable();
+                $table->string('contact_email1',150)->nullable();
+                $table->string('status',15)->default('Approved');
+            });
+        }
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('customers2');
+    }
+};
